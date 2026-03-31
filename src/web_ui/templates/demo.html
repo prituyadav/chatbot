@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .demo-card {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .demo-header {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .demo-header h3 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        .demo-header p {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .demo-content {
+            padding: 20px;
+        }
+
+        .demo-chat {
+            height: 300px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .demo-message {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 12px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .demo-message.user {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .demo-message.assistant {
+            background: white;
+            color: #333;
+            border: 1px solid #dee2e6;
+        }
+
+        .demo-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .demo-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .demo-input button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .demo-input button:hover {
+            background: #5a6fd8;
+        }
+
+        .demo-input button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .feature-highlight {
+            background: #e7f3ff;
+            border-left: 4px solid #0066cc;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .feature-highlight h4 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+
+        .feature-highlight ul {
+            margin-left: 20px;
+            color: #495057;
+        }
+
+        .back-button {
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 20px;
+            transition: background 0.3s;
+        }
+
+        .back-button:hover {
+            background: #5a6268;
+        }
+
+        .demo-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6c757d;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .demo-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎭 AI Chatbot Demo Showcase</h1>
+            <p>Experience different conversation domains and AI capabilities</p>
+        </div>
+
+        <div class="content">
+            <a href="/" class="back-button">← Back to Chat</a>
+
+            <div class="demo-stats">
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Conversation Domains</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">LLM Providers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">7+</div>
+                    <div class="stat-label">Intent Patterns</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Entity Types</div>
+                </div>
+            </div>
+
+            <div class="feature-highlight">
+                <h4>🚀 Key Features Demonstrated</h4>
+                <ul>
+                    <li><strong>Intent Detection:</strong> Automatically identifies user intent from messages</li>
+                    <li><strong>Entity Extraction:</strong> Extracts key information like severity, issue type, etc.</li>
+                    <li><strong>Context Management:</strong> Maintains conversation history and context</li>
+                    <li><strong>Domain-Specific Flows:</strong> Different conversation patterns for different use cases</li>
+                    <li><strong>Response Automation:</strong> Intelligent response formatting and enhancement</li>
+                    <li><strong>Multi-Provider Support:</strong> Switch between OpenAI and Anthropic models</li>
+                </ul>
+            </div>
+
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <h3>🛍️ Customer Service</h3>
+                        <p>Handle customer inquiries, complaints, and support requests</p>
+                    </div>
+                    <div class="demo-content">
+                        <div class="demo-chat" id="customerChat">
+                            <div class="demo-message assistant">
+                                Welcome to Customer Service! How can I assist you today?
+                            </div>
+                        </div>
+                        <div class="demo-input">
+                            <input type="text" id="customerInput" placeholder="Type your customer service query...">
+                            <button onclick="sendDemoMessage('customer')">Send</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <h3>🔧 Technical Support</h3>
+                        <p>Diagnose and resolve technical issues with smart troubleshooting</p>
+                    </div>
+                    <div class="demo-content">
+                        <div class="demo-chat" id="technicalChat">
+                            <div class="demo-message assistant">
+                                Hi! I'm here to help with your technical issues. What problem are you experiencing?
+                            </div>
+                        </div>
+                        <div class="demo-input">
+                            <input type="text" id="technicalInput" placeholder="Describe your technical issue...">
+                            <button onclick="sendDemoMessage('technical')">Send</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <h3>🤖 General Assistant</h3>
+                        <p>General-purpose AI assistant for various tasks and questions</p>
+                    </div>
+                    <div class="demo-content">
+                        <div class="demo-chat" id="generalChat">
+                            <div class="demo-message assistant">
+                                Hello! I'm your general assistant. How can I help you today?
+                            </div>
+                        </div>
+                        <div class="demo-input">
+                            <input type="text" id="generalInput" placeholder="Ask me anything...">
+                            <button onclick="sendDemoMessage('general')">Send</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <h3>🎯 Intent Detection Demo</h3>
+                        <p>See how the AI identifies user intent in real-time</p>
+                    </div>
+                    <div class="demo-content">
+                        <div class="demo-chat" id="intentChat">
+                            <div class="demo-message assistant">
+                                Try different types of messages to see intent detection in action!
+                            </div>
+                        </div>
+                        <div class="demo-input">
+                            <input type="text" id="intentInput" placeholder="Try: 'hello', 'help me', 'problem', 'thanks'...">
+                            <button onclick="sendDemoMessage('intent')">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-highlight">
+                <h4>💡 Try These Sample Interactions</h4>
+                <p style="margin-bottom: 15px;">Click on any sample to see how different domains handle the same request:</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <button class="demo-input button" style="padding: 8px 16px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer;" onclick="runSampleDemo('I need help with my account')">Account Help</button>
+                    <button class="demo-input button" style="padding: 8px 16px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer;" onclick="runSampleDemo('My computer is slow')">Performance Issue</button>
+                    <button class="demo-input button" style="padding: 8px 16px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer;" onclick="runSampleDemo('What are your hours?')">Business Hours</button>
+                    <button class="demo-input button" style="padding: 8px 16px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer;" onclick="runSampleDemo('Thank you for your help')">Gratitude</button>
+                    <button class="demo-input button" style="padding: 8px 16px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer;" onclick="runSampleDemo('I have a complaint')">Complaint</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Demo session management
+        let demoSessions = {
+            customer: { userId: 'demo_customer', sessionId: 'session_customer' },
+            technical: { userId: 'demo_technical', sessionId: 'session_technical' },
+            general: { userId: 'demo_general', sessionId: 'session_general' },
+            intent: { userId: 'demo_intent', sessionId: 'session_intent' }
+        };
+
+        // Domain mapping
+        const domainMapping = {
+            'customer': 'customer_service',
+            'technical': 'technical_support',
+            'general': 'general_assistant',
+            'intent': 'general_assistant'
+        };
+
+        // Send demo message
+        async function sendDemoMessage(type) {
+            const inputId = type + 'Input';
+            const chatId = type + 'Chat';
+            const input = document.getElementById(inputId);
+            const chat = document.getElementById(chatId);
+            
+            const message = input.value.trim();
+            if (!message) return;
+
+            // Add user message
+            addDemoMessage(chat, message, 'user');
+            
+            // Clear input
+            input.value = '';
+
+            // Disable button
+            const button = input.nextElementSibling;
+            button.disabled = true;
+            button.textContent = '...';
+
+            try {
+                const session = demoSessions[type];
+                const domain = domainMapping[type];
+
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        user_id: session.userId,
+                        session_id: session.sessionId,
+                        provider: 'openai',
+                        domain: domain
+                    })
+                });
+
+                const data = await response.json();
+
+                // Add assistant response with intent info
+                let responseText = data.response;
+                if (data.intent && type === 'intent') {
+                    responseText += `\n\n[Intent detected: ${data.intent}]`;
+                }
+                
+                addDemoMessage(chat, responseText, 'assistant');
+
+            } catch (error) {
+                addDemoMessage(chat, 'Sorry, I encountered an error. Please try again.', 'assistant');
+            }
+
+            // Re-enable button
+            button.disabled = false;
+            button.textContent = 'Send';
+        }
+
+        // Add message to demo chat
+        function addDemoMessage(chatElement, message, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'demo-message ' + sender;
+            messageDiv.textContent = message;
+            
+            chatElement.appendChild(messageDiv);
+            chatElement.scrollTop = chatElement.scrollHeight;
+        }
+
+        // Run sample demo
+        function runSampleDemo(message) {
+            // Send to all demo chats
+            ['customer', 'technical', 'general'].forEach(type => {
+                document.getElementById(type + 'Input').value = message;
+                sendDemoMessage(type);
+            });
+        }
+
+        // Handle Enter key in demo inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            ['customer', 'technical', 'general', 'intent'].forEach(type => {
+                const input = document.getElementById(type + 'Input');
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        sendDemoMessage(type);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

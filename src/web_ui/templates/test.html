@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot Testing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .test-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+
+        .test-section h3 {
+            color: #495057;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .test-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .test-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .test-button:hover {
+            background: #5a6fd8;
+        }
+
+        .test-result {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-success {
+            background: #28a745;
+        }
+
+        .status-error {
+            background: #dc3545;
+        }
+
+        .status-warning {
+            background: #ffc107;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-status {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .back-button {
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 20px;
+            transition: background 0.3s;
+        }
+
+        .back-button:hover {
+            background: #5a6268;
+        }
+
+        @media (max-width: 768px) {
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 AI Chatbot Testing Suite</h1>
+            <p>Test individual components and features of the chatbot system</p>
+        </div>
+
+        <div class="content">
+            <a href="/" class="back-button">← Back to Chat</a>
+
+            <div class="test-section">
+                <h3>📊 System Status</h3>
+                <div id="systemStatus">
+                    <div class="status-indicator status-warning"></div>
+                    Checking system status...
+                </div>
+            </div>
+
+            <div class="test-grid">
+                <div class="test-section">
+                    <h3>🎯 Intent Detection Test</h3>
+                    <input type="text" id="intentInput" class="test-input" placeholder="Enter text to test intent detection...">
+                    <button class="test-button" onclick="testIntent()">Test Intent</button>
+                    <div id="intentResult" class="test-result" style="display: none;"></div>
+                </div>
+
+                <div class="test-section">
+                    <h3>📝 Text Classification Test</h3>
+                    <input type="text" id="classificationInput" class="test-input" placeholder="Enter text to classify...">
+                    <button class="test-button" onclick="testClassification()">Test Classification</button>
+                    <div id="classificationResult" class="test-result" style="display: none;"></div>
+                </div>
+
+                <div class="test-section">
+                    <h3>🎤 Voice Processing Test</h3>
+                    <p style="font-size: 14px; color: #666; margin-bottom: 10px;">
+                        Click to test speech-to-text conversion (requires microphone access)
+                    </p>
+                    <button class="test-button" onclick="testVoice()">🎤 Test Voice Input</button>
+                    <div id="voiceResult" class="test-result" style="display: none;"></div>
+                </div>
+
+                <div class="test-section">
+                    <h3>🔗 API Health Check</h3>
+                    <button class="test-button" onclick="testAPI()">Check API Status</button>
+                    <div id="apiResult" class="test-result" style="display: none;"></div>
+                </div>
+            </div>
+
+            <div class="test-section">
+                <h3>🚀 Feature Overview</h3>
+                <ul class="feature-list" id="featureList">
+                    <li>
+                        <span>LLM Integration (OpenAI & Claude)</span>
+                        <span class="feature-status">Active</span>
+                    </li>
+                    <li>
+                        <span>Intent Detection</span>
+                        <span class="feature-status">Active</span>
+                    </li>
+                    <li>
+                        <span>Entity Extraction</span>
+                        <span class="feature-status">Active</span>
+                    </li>
+                    <li>
+                        <span>Context Management</span>
+                        <span class="feature-status">Active</span>
+                    </li>
+                    <li>
+                        <span>Conversation Flows</span>
+                        <span class="feature-status">Active</span>
+                    </li>
+                    <li>
+                        <span>Response Automation</span>
+                        <span class="feature-status">Active</span>
+                    </li>
+                    <li>
+                        <span>Voice Processing</span>
+                        <span class="feature-status">Available</span>
+                    </li>
+                    <li>
+                        <span>Text Classification</span>
+                        <span class="feature-status">Active</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="test-section">
+                <h3>📝 Sample Test Cases</h3>
+                <p style="font-size: 14px; color: #666; margin-bottom: 15px;">
+                    Click on any sample to test it immediately:
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <button class="test-button" onclick="runSample('Hello, how are you?')">Greeting</button>
+                    <button class="test-button" onclick="runSample('I have a problem with my account')">Complaint</button>
+                    <button class="test-button" onclick="runSample('What are your business hours?')">Inquiry</button>
+                    <button class="test-button" onclick="runSample('My computer is running slow')">Technical Issue</button>
+                    <button class="test-button" onclick="runSample('Can you help me with billing?')">Request</button>
+                    <button class="test-button" onclick="runSample('Thank you for your help')">Gratitude</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize system status
+        async function checkSystemStatus() {
+            try {
+                const response = await fetch('/api/stats');
+                const data = await response.json();
+                
+                const statusDiv = document.getElementById('systemStatus');
+                statusDiv.innerHTML = `
+                    <div class="status-indicator status-success"></div>
+                    System operational • 
+                    ${data.features.llm_providers} LLM providers • 
+                    ${data.features.conversation_domains} domains • 
+                    ${data.features.intent_patterns} intent patterns
+                `;
+            } catch (error) {
+                const statusDiv = document.getElementById('systemStatus');
+                statusDiv.innerHTML = `
+                    <div class="status-indicator status-error"></div>
+                    System unavailable: ${error.message}
+                `;
+            }
+        }
+
+        // Test intent detection
+        async function testIntent() {
+            const input = document.getElementById('intentInput').value;
+            const resultDiv = document.getElementById('intentResult');
+            
+            if (!input.trim()) {
+                alert('Please enter some text to test');
+                return;
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = 'Testing intent detection...';
+
+            try {
+                const response = await fetch('/api/test_intent', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ text: input })
+                });
+
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        // Test text classification
+        async function testClassification() {
+            const input = document.getElementById('classificationInput').value;
+            const resultDiv = document.getElementById('classificationResult');
+            
+            if (!input.trim()) {
+                alert('Please enter some text to classify');
+                return;
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = 'Testing classification...';
+
+            try {
+                const response = await fetch('/api/test_classification', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ text: input })
+                });
+
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        // Test voice processing
+        async function testVoice() {
+            const resultDiv = document.getElementById('voiceResult');
+            
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = 'Testing voice processing...';
+
+            try {
+                const response = await fetch('/api/test_voice', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}\n\nNote: Voice processing requires microphone access and may not work in all browsers.`;
+            }
+        }
+
+        // Test API health
+        async function testAPI() {
+            const resultDiv = document.getElementById('apiResult');
+            
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = 'Checking API health...';
+
+            try {
+                const response = await fetch('/api/health');
+                const data = await response.json();
+                
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        // Run sample test
+        function runSample(text) {
+            // Set text in intent test
+            document.getElementById('intentInput').value = text;
+            document.getElementById('classificationInput').value = text;
+            
+            // Run both tests
+            testIntent();
+            testClassification();
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkSystemStatus();
+        });
+    </script>
+</body>
+</html>
